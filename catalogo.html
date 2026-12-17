@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo Yecafruit</title>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0807;--panel:#14100d;--ink:#f4ead6;--soft:#c2b49a;--line:rgb(212 168 72/.35);--gold:#d9b25a;--grad:linear-gradient(100deg,#a8741c 0%,#f2cf63 28%,#fbe9a6 50%,#f0c955 72%,#a8741c 100%);--rose:#e7a1b3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;letter-spacing:.2px}
+.gold{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+img{max-width:100%;display:block}a{color:inherit}
+.band{padding-block:clamp(40px,7vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:999px;background:var(--grad);color:#1a1206;font:500 16px Jost,sans-serif;letter-spacing:.3px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 8px 24px -10px rgb(242 207 99/.6)}
+.btn:hover{filter:brightness(1.07)}.btn:focus-visible{outline:2px solid #fbe9a6;outline-offset:4px}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.rule{width:120px;height:1px;background:var(--grad);margin:18px auto}
+/* ---------- Modo día: catálogo y ventana de compra en blanco ---------- */
+html[data-tema=dia] #catalogo,html[data-tema=dia] #co{color-scheme:light;--bg:#faf6ef;--panel:#fff;--ink:#1f1712;--soft:#6b5b4b;--line:rgb(150 104 26/.35);--gold:#8a5a12}
+html[data-tema=dia] #catalogo{background:var(--bg);color:var(--ink)}
+html[data-tema=dia] #catalogo .gold,html[data-tema=dia] #co .gold{background:linear-gradient(100deg,#6e470d,#a8741c 40%,#c9952e 55%,#8a5a12);-webkit-background-clip:text;background-clip:text}
+html[data-tema=dia] .card{border-color:rgb(150 104 26/.18);box-shadow:0 14px 34px -22px rgb(90 60 20/.45)}
+html[data-tema=dia] .card:hover{border-color:rgb(168 116 28/.6)}
+html[data-tema=dia] .ph{background:#f3ece1}
+html[data-tema=dia] .price{color:var(--gold);border-top-color:rgb(150 104 26/.18)}
+html[data-tema=dia] .filters button:focus-visible,html[data-tema=dia] #co :focus-visible{outline-color:#8a5a12}
+html[data-tema=dia] #co{border-color:rgb(150 104 26/.25)}
+html[data-tema=dia] .ch,html[data-tema=dia] .sum li{border-color:rgb(150 104 26/.18)}
+html[data-tema=dia] .steps-bar li::before{background:rgb(150 104 26/.18)}
+html[data-tema=dia] .steps-bar li.on{color:#8a5a12}
+html[data-tema=dia] .steps-bar li.on::before{background:var(--grad)}
+html[data-tema=dia] .cb input,html[data-tema=dia] .cb select,html[data-tema=dia] .cb textarea,html[data-tema=dia] .cal button,html[data-tema=dia] .slot{background:#faf6ef}
+html[data-tema=dia] .cal button,html[data-tema=dia] .mini-map{border-color:rgb(150 104 26/.25)}
+html[data-tema=dia] .cal button[aria-pressed=true],html[data-tema=dia] .slot[aria-pressed=true]{background:var(--grad)}
+html[data-tema=dia] .est{background:rgb(168 116 28/.08);border-color:rgb(150 104 26/.25)}
+html[data-tema=dia] .mini-map{background:#faf6ef}
+html[data-tema=dia] #co-err{color:#b3263b}
+.tema{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#f3e3c3;font:400 14px Jost,sans-serif;cursor:pointer}
+.tema svg{width:18px;height:18px}
+.tema:focus-visible{outline:2px solid #fbe9a6;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{document.documentElement.dataset.tema=localStorage.getItem("yeca-tema")||"dia"}catch(e){document.documentElement.dataset.tema="dia"}</script>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:rgb(10 8 7/.88);backdrop-filter:blur(10px);border-bottom:1px solid rgb(212 168 72/.18);padding:10px max(5vw,16px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header img{height:46px;width:auto}
+header nav{display:flex;gap:clamp(14px,3vw,30px);font-size:15px;letter-spacing:.4px;flex-wrap:wrap}
+header nav a{text-decoration:none;color:var(--soft)}header nav a:hover{color:#fbe9a6}
+</style>
+<header>
+  <div class="wrap">
+    <a href="#inicio" aria-label="Yecafruit, inicio"><img src="img/logo.png" alt="Yecafruit"></a>
+    <nav><a href="#catalogo">Catálogo</a><a href="#como-pedir">Cómo pedir</a><a href="https://www.instagram.com/yecafruit.cl/">Instagram</a><button class="tema" id="tema" type="button" aria-label="Cambiar a modo noche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path id="tema-ic" d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span id="tema-t">Modo noche</span></button></nav>
+  </div>
+</header>
+
+<style>
+.hero{background:radial-gradient(ellipse at 75% 40%,rgb(217 178 90/.14),transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,5vw,72px);align-items:center}
+.hero .logo{width:min(380px,80%);margin-bottom:26px}
+.hero h1{font-size:clamp(36px,5vw,54px)}
+.hero p{color:var(--soft);max-width:30em;margin:18px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.frame{position:relative;padding:12px;border:1px solid var(--line);border-radius:999px 999px 28px 28px}
+.frame img{border-radius:999px 999px 20px 20px;aspect-ratio:4/5;width:100%;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.7;pointer-events:none}
+</style>
+<section id="inicio" class="hero band">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="img/logo.png" alt="Yecafruit">
+      <h1>Frutillas con chocolate,<br>decoradas con técnica profesional y mucho amor para regalar</h1>
+      <p>Cajas y bouquets de frutillas frescas bañadas en chocolate, con rosas naturales y detalles pensados para sorprender. Preparados el día de tu entrega.</p>
+      <div class="cta"><a class="btn" href="#catalogo">Ver catálogo</a><a class="btn ghost" href="#como-pedir">Cómo pedir</a></div>
+    </div>
+    <div class="frame"><img src="img/box-deluxe-paris.jpg" alt="Caja en forma de corazón con rosas rojas, Ferrero Rocher y frutillas bañadas en chocolate"></div>
+  </div>
+</section>
+
+<style>
+.promise{border-block:1px solid rgb(212 168 72/.18);padding:22px max(5vw,16px)}
+.promise ul{list-style:none;margin:0 auto;padding:0;max-width:1180px;display:flex;justify-content:center;gap:clamp(18px,5vw,64px);flex-wrap:wrap;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;color:#ecd9a8}
+</style>
+<div class="promise"><ul><li>Hecho por encargo</li><li>Técnica profesional</li><li>Frutillas frescas</li></ul></div>
+
+<style>
+.head{text-align:center;margin-bottom:clamp(30px,5vw,52px)}
+.head h2{font-size:clamp(34px,4.5vw,48px)}
+.head p{color:var(--soft);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:26px}
+.card[hidden]{display:none}
+.card{background:var(--panel);border:1px solid rgb(212 168 72/.22);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+.card:hover{border-color:rgb(242 207 99/.6);transform:translateY(-3px)}
+.ph{aspect-ratio:4/5;background:#120d0b;position:relative}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.nav{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgb(10 8 7/.7);color:#fbe9a6;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.nav.prev{left:10px}.nav.next{right:10px}.nav:focus-visible{outline:2px solid #fbe9a6}
+.count{position:absolute;bottom:12px;right:12px;background:rgb(10 8 7/.7);color:#f4ead6;font-size:13px;border-radius:999px;padding:2px 10px}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-14px 0 34px}
+.filters button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:400 15px Jost,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--grad);color:#1a1206;border-color:transparent}
+.filters button:focus-visible{outline:2px solid #fbe9a6;outline-offset:3px}
+.tag{position:absolute;top:14px;left:14px;background:rgb(10 8 7/.78);color:#fbe9a6;border:1px solid var(--line);font-size:13px;border-radius:999px;padding:3px 12px;letter-spacing:.3px}
+.body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:27px}
+.body p{margin:0;color:var(--soft);font-size:15.5px}
+.body ul{margin:0;padding:0;list-style:none;font-size:15px}
+.body li{padding-left:18px;position:relative}
+.body li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.price{margin-top:auto;padding-top:8px;border-top:1px solid rgb(212 168 72/.18);font-family:"Cormorant Garamond",serif;font-size:21px;color:#ecd9a8}
+.body .btn{width:100%}
+.note{font-size:13.5px;color:var(--soft);text-align:center;line-height:1.45}
+</style>
+<section id="catalogo" class="band">
+  <div class="wrap">
+    <div class="head"><h2 class="gold">Catálogo</h2><div class="rule"></div><p>Elige tu regalo y pídelo con un mensaje.</p></div>
+    <div class="filters" id="filters"><button data-f="todos" aria-pressed="true">Todos</button><button data-f="box" aria-pressed="false">Cajas</button><button data-f="bouquet" aria-pressed="false">Bouquets</button><button data-f="rosas" aria-pressed="false">Con rosas</button></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--panel);border-top:1px solid rgb(212 168 72/.18)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{text-align:center;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;border:1px solid var(--line);font:600 26px "Cormorant Garamond",serif;color:#f2cf63}
+.steps b{display:block;font:600 22px "Cormorant Garamond",serif;margin-bottom:4px}
+.steps span{color:var(--soft);font-size:15.5px}
+.steps .wa{display:block;text-decoration:none;color:inherit;border-radius:12px}
+.steps .wa em{display:inline-block;margin-top:12px;font-style:normal;color:#f2cf63;border-bottom:1px solid #f2cf63;padding-bottom:2px}
+.steps .wa:hover em{color:#fbe9a6}.steps .wa:focus-visible{outline:2px solid #fbe9a6;outline-offset:6px}
+</style>
+<section id="como-pedir" class="band how">
+  <div class="wrap">
+    <div class="head"><h2 class="gold">Cómo pedir</h2><div class="rule"></div><p>Te recomendamos pedir con anticipación, sobre todo en fechas especiales.</p></div>
+    <ol class="steps">
+      <li><b>Elige tu producto</b><span>Toca «Pedir» en el producto que te guste.</span></li>
+      <li><b>Cuéntanos los detalles</b><span>Fecha, comuna de entrega, colores y mensaje para la tarjeta.</span></li>
+      <li><b>Agenda y paga</b><span>Toca «Pagar ahora», ingresa la dirección, elige día y horario, y paga el total con despacho incluido.</span></li>
+      <li><a class="wa" href="https://wa.me/56961666064?text=Hola%20Yecafruit%2C%20quiero%20coordinar%20la%20entrega%20de%20un%20regalo."><b>Recibe tu regalo</b><span>Coordinamos la entrega o el retiro en el horario acordado. El despacho tiene un costo adicional según la distancia.</span><em>Coordinar por WhatsApp ›</em></a></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+footer{text-align:center;padding:48px max(5vw,16px) 40px;border-top:1px solid rgb(212 168 72/.18)}
+footer img{width:200px;margin:0 auto 14px}
+footer p{color:var(--soft);margin:0;font-size:15px}
+footer a{color:#ecd9a8}
+</style>
+<footer>
+  <img src="img/logo.png" alt="Yecafruit">
+  <p>Síguenos en <a href="https://www.instagram.com/yecafruit.cl/">Instagram @yecafruit.cl</a></p>
+</footer>
+
+<style>
+#co{width:min(720px,100vw - 20px);max-height:calc(100dvh - 20px);padding:0;border:1px solid var(--line);border-radius:24px;background:var(--panel);color:var(--ink)}
+#co::backdrop{background:rgb(0 0 0/.78)}
+.ch{display:flex;align-items:center;gap:14px;padding:16px 20px;border-bottom:1px solid rgb(212 168 72/.2);position:sticky;top:0;background:var(--panel);z-index:2}
+.ch img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.ch div{margin-right:auto}.ch b{display:block;font:600 22px/1.1 "Cormorant Garamond",serif}.ch small{color:var(--gold);font-size:15px}
+.zx{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.steps-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:14px 20px 0;list-style:none;margin:0}
+.steps-bar li{font-size:13px;color:var(--soft);text-align:center}
+.steps-bar li::before{content:"";display:block;height:3px;border-radius:3px;background:rgb(212 168 72/.2);margin-bottom:6px}
+.steps-bar li.on{color:#fbe9a6}.steps-bar li.on::before{background:var(--grad)}
+.cb{padding:18px 20px 8px}
+.cb h3{font-size:26px;margin-bottom:12px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cb label{display:grid;gap:5px;font-size:14px;color:var(--soft)}
+.cb .full{grid-column:1/-1}
+.cb input,.cb select,.cb textarea{min-height:46px;border-radius:12px;border:1px solid var(--line);background:#1c1612;color:var(--ink);padding:8px 12px;font:400 16px Jost,sans-serif;width:100%}
+.cb textarea{min-height:80px;resize:vertical}
+.cb input:focus-visible,.cb select:focus-visible,.cb textarea:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.est{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgb(242 207 99/.08);border:1px solid rgb(212 168 72/.25);font-size:15px}
+.est b{color:var(--gold)}
+.lnk{background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;font:inherit;padding:8px 0;min-height:44px}
+.mini-map{margin:8px 0 0;border-radius:14px;overflow:hidden;border:1px solid rgb(212 168 72/.25);background:#0f0c0a}
+.mini-map img{width:100%;max-height:360px;object-fit:contain;display:block}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font:600 22px "Cormorant Garamond",serif;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal span{font-size:13px;color:var(--soft);text-align:center;padding:4px 0}
+.cal button{min-height:46px;border-radius:12px;border:1px solid rgb(212 168 72/.2);background:#1c1612;color:var(--ink);font:400 16px Jost,sans-serif;cursor:pointer}
+.cal button:disabled{opacity:.3;cursor:default}
+.cal button[aria-pressed=true]{background:var(--grad);color:#1a1206;border-color:transparent;font-weight:500}
+.cal button:focus-visible,.slot:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.slot{min-height:76px;border-radius:16px;border:1px solid var(--line);background:#1c1612;color:var(--ink);cursor:pointer;font:400 15px Jost,sans-serif}
+.slot b{display:block;font:600 24px "Cormorant Garamond",serif}
+.slot[aria-pressed=true]{background:var(--grad);color:#1a1206;border-color:transparent}
+.sum{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;font-size:15.5px}
+.sum li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid rgb(212 168 72/.15);padding-bottom:8px}
+.sum li span:first-child{color:var(--soft)}.sum li span:last-child{text-align:right}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 4px}
+.tot b{font:600 40px "Cormorant Garamond",serif;color:var(--gold)}
+.cf{display:flex;gap:10px;padding:12px 20px 20px;flex-wrap:wrap}
+.cf .btn{flex:1 1 200px}
+.cf [hidden]{display:none}
+#co-err{color:#ef8f9f;font-size:14px;margin:8px 0 0;min-height:1em}
+.paybox{display:grid;gap:10px;margin-top:10px}
+@media(max-width:560px){.f2{grid-template-columns:minmax(0,1fr)}.steps-bar li{font-size:12px}}
+</style>
+<dialog id="co" aria-labelledby="co-name">
+  <div class="ch"><img id="co-img" alt=""><div><b id="co-name"></b><small id="co-price"></small></div><button class="zx" id="co-x" aria-label="Cerrar">×</button></div>
+  <ol class="steps-bar" id="co-bar"><li>Dirección</li><li>Fecha</li><li>Horario</li><li>Total y pago</li></ol>
+  <div class="cb">
+    <section id="st1">
+      <h3>¿Dónde lo entregamos?</h3>
+      <div class="f2">
+        <label class="full">Comuna<select id="f-comuna"></select></label>
+        <label class="full">Calle y número<input id="f-calle" autocomplete="street-address" placeholder="Ej: Av. Grecia 1234"></label>
+        <label>Depto, casa u oficina (opcional)<input id="f-depto"></label>
+        <label>Referencia (opcional)<input id="f-ref" placeholder="Ej: conserjería, portón negro"></label>
+        <label>¿Quién recibe?<input id="f-recibe" autocomplete="name"></label>
+        <label>Teléfono de quien recibe<input id="f-tel" type="tel" inputmode="tel" placeholder="9 1234 5678"></label>
+      </div>
+      <div class="est" id="est" hidden></div>
+      <button class="lnk" type="button" id="map-t" aria-expanded="false">Ver mapa de cobertura</button>
+      <figure class="mini-map" id="mini-map" hidden><img src="img/mapa-entregas.png" alt="Mapa de comunas de la Región Metropolitana"></figure>
+    </section>
+    <section id="st2" hidden>
+      <h3>Elige el día de entrega</h3>
+      <div class="cal-h"><button class="zx" type="button" id="cal-p" aria-label="Mes anterior">‹</button><b id="cal-t"></b><button class="zx" type="button" id="cal-n" aria-label="Mes siguiente">›</button></div>
+      <div class="cal" id="cal"></div>
+    </section>
+    <section id="st3" hidden>
+      <h3>Elige el horario</h3>
+      <div class="slots" id="slots"></div>
+      <label>Mensaje para la tarjeta (opcional)<textarea id="f-msg" maxlength="300"></textarea></label>
+    </section>
+    <section id="st4" hidden>
+      <h3>Resumen de tu pedido</h3>
+      <ul class="sum" id="sum"></ul>
+      <div class="tot"><span>Total a pagar</span><b id="tot"></b></div>
+      <div class="paybox" id="paybox"></div>
+    </section>
+    <p id="co-err" role="alert"></p>
+  </div>
+  <div class="cf"><button class="btn ghost" type="button" id="co-back">Atrás</button><button class="btn" type="button" id="co-next">Continuar</button></div>
+</dialog>
+
+<script>
+{
+// Cambia este número por tu WhatsApp nuevo (solo dígitos, con 56). Si queda vacío, los botones abren Instagram.
+const WA = "56961666064";
+const IG = "https://ig.me/m/yecafruit.cl";
+const MP = "https://link.mercadopago.cl/yecafruitcl";
+// Mapa de la zona de entrega (ruta de la imagen). Vacío = muestra un recuadro provisorio.
+const MAPA = "img/mapa-entregas.png";
+// Link de pago de Mercado Pago con monto fijo para cada producto. Vacío = usa el link general y pide ingresar el monto.
+const LINKS = {
+  "Box Love":"", "Box Deluxe Paris":"", "Bouquet Charlie":"", "Box April":"", "Bouquet Ambar":"", "Mega Bouquet":"",
+  "Bouquet Eva":"", "Bouquet Bruselas":"", "Bouquet Frutas":"", "Caja personalizada":""
+};
+
+const products = [
+  {name:"Box Love", price:"$27.600", cat:["box"], tag:"Favorita",
+   imgs:["box-love-1","box-love-2","box-love-3"], alt:"Caja negra en forma de corazón con frutillas bañadas en chocolate y decoradas",
+   desc:"Caja en forma de corazón con frutillas bañadas en chocolate de leche y blanco, decoradas con corazones, perlas, coco y chips de chocolate.",
+   items:["Frutillas decoradas con técnica profesional","Bombones y corazones de chocolate","Decoración en colores a elección"]},
+  {name:"Box Deluxe Paris", price:"$39.990", cat:["box","rosas"],
+   imgs:["box-deluxe-paris"], alt:"Caja en forma de corazón con rosas rojas, Ferrero Rocher y frutillas con chocolate",
+   desc:"Caja corazón con rosas rojas naturales, bombones Ferrero Rocher y frutillas bañadas en chocolate, terminada con flores de paniculata.",
+   items:["6 rosas","3 chocolates Ferrero Rocher","Frutillas naturales y bañadas en chocolate"]},
+  {name:"Bouquet Charlie", price:"$46.000", cat:["bouquet","rosas"],
+   imgs:["bouquet-charlie"], alt:"Bouquet de rosas azules con frutillas en chocolate blanco y de leche",
+   desc:"Bouquet de rosas azules rodeadas de frutillas bañadas en chocolate blanco y de leche.",
+   items:["20 frutillas","6 rosas azules","Envoltura en tul"]},
+  {name:"Box April", price:"$33.500", cat:["box","rosas"],
+   imgs:["box-april"], alt:"Caja corazón con rosas rojas y frutillas en chocolate blanco y de leche",
+   desc:"Caja corazón con rosas rojas naturales, frutillas bañadas en chocolate blanco y de leche, corazones de chocolate y gomitas.",
+   items:["12 frutillas","3 rosas","Corazones de chocolate"]},
+  {name:"Bouquet Ambar", price:"$41.990", cat:["bouquet","rosas"],
+   imgs:["bouquet-ambar-1","bouquet-ambar-2"], alt:"Bouquet de rosas rosadas con frutillas en chocolate blanco y de leche en caja negra con cinta fucsia",
+   desc:"Bouquet de rosas rosadas naturales rodeadas de frutillas bañadas en chocolate blanco y de leche, en caja negra con cinta fucsia.",
+   items:["5 rosas","20 frutillas","Envoltura en tul con tarjeta"]},
+  {name:"Mega Bouquet", price:"$59.900", cat:["bouquet","rosas"],
+   imgs:["bouquet-blanco-rosa-1","bouquet-blanco-rosa-2"], alt:"Bouquet de rosas rosadas con frutillas en chocolate decoradas en malla, en caja blanca con cinta rosada",
+   desc:"Nuestro bouquet más grande: rosas rosadas con frutillas en chocolate blanco y de leche decoradas en malla, en caja blanca con cinta rosada.",
+   items:["10 rosas","24 frutillas","Envoltura en tul con tarjeta"]},
+  {name:"Bouquet Eva", price:"$47.990", cat:["bouquet"],
+   imgs:["bouquet-eva"], alt:"Bouquet de frutillas en chocolate blanco y de leche en caja negra con cinta blanca",
+   desc:"Bouquet de frutillas bañadas en chocolate blanco y de leche, combinadas con frutillas naturales, en caja con cinta de raso.",
+   items:["40 frutillas","Chocolate blanco y de leche","Caja de regalo con cinta"]},
+  {name:"Bouquet Bruselas", price:"$62.990", cat:["bouquet"], tag:"Premium",
+   imgs:["bouquet-bruselas"], alt:"Bouquet de frutillas en chocolate rosado, blanco y dorado con perlas",
+   desc:"Bouquet de frutillas en tonos rosados, blancos y dorados, decoradas con perlas de azúcar y brillo metálico.",
+   items:["40 frutillas cubiertas de chocolate","Decoración en rosado, blanco y dorado","Caja de regalo con cinta"]},
+  {name:"Bouquet Frutas", price:"$29.990", cat:["bouquet"],
+   imgs:["bouquet-frutas"], alt:"Bouquet de frutas frescas con frutillas, naranja, kiwi, uvas y manzana",
+   desc:"Arreglo de fruta fresca: frutillas, manzana, naranja, kiwi, piña y uvas, en caja con cinta de raso.",
+   items:["Fruta fresca de temporada","Sin chocolate","Caja de regalo con cinta"]},
+  {name:"Caja Rosé", ask:true, cat:["box"],
+   imgs:["caja-rosada"], alt:"Caja con frutillas en chocolate blanco y rosado, Ferrero Rocher y moras",
+   desc:"Frutillas bañadas en chocolate blanco y rosado, con decoración en tonos rosados, con Ferrero Rocher, moras y malvaviscos.",
+   items:["Frutillas decoradas en tonos rosados","Bombones Ferrero Rocher","Caja de regalo con divisiones"]},
+  {name:"Caja Clásica Bicolor", ask:true, cat:["box"],
+   imgs:["caja-clasica"], alt:"Caja grande con frutillas en chocolate de leche y chocolate blanco",
+   desc:"Una caja generosa de frutillas en chocolate de leche y chocolate blanco, con decoración en líneas y frutillas frescas en mitades.",
+   items:["Chocolate de leche y blanco","Ideal para compartir","Caja de regalo"]},
+  {name:"Caja personalizada", price:"$27.990", cat:["box"],
+   imgs:["box-love-3","caja-rosada"], alt:"Frutillas decoradas con chocolate en colores a elección",
+   desc:"Tú eliges colores, chocolate y extras según la ocasión: cumpleaños, aniversario, graduación o un día especial.",
+   items:["Colores a elección","Extras: bombones, frutos rojos, tarjeta"]}
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = p => {
+  const msg = p.ask ? `Hola Yecafruit, quiero preguntar si tienen disponible: ${p.name}.` : `Hola Yecafruit, quiero pedir: ${p.name}${p.price ? " (" + p.price + ")" : ""}. ¿Tienen disponibilidad?`;
+  return WA ? `https://wa.me/${WA}?text=${encodeURIComponent(msg)}` : IG;
+};
+const label = WA ? "Pedir por WhatsApp" : "Pedir por Instagram";
+const grid = document.getElementById("grid");
+
+grid.innerHTML = products.map((p, n) => `
+  <article class="card" data-cat="${p.cat.join(" ")}">
+    <div class="ph">
+      <div class="slides" id="s${n}">${p.imgs.map((f, i) => `<img src="img/${f}.jpg" alt="${esc(p.alt)}${p.imgs.length > 1 ? `, foto ${i + 1}` : ""}" loading="lazy">`).join("")}</div>
+      ${p.imgs.length > 1 ? `<button class="nav prev" data-s="${n}" data-d="-1" aria-label="Foto anterior">‹</button><button class="nav next" data-s="${n}" data-d="1" aria-label="Foto siguiente">›</button><span class="count">${p.imgs.length} fotos</span>` : ""}
+      ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ""}
+    </div>
+    <div class="body">
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.desc)}</p>
+      <ul>${p.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+      <div class="price">${p.price ? esc(p.price) : p.ask ? "Preguntar disponibilidad" : "Precio a consultar"}</div>
+      ${p.price && !p.ask ? `<button class="btn" type="button" data-pay="${n}">Pagar ahora</button>
+      <a class="btn ghost" href="${link(p)}">${label}</a>` : `<a class="btn" href="${link(p)}">${p.ask ? "Preguntar disponibilidad" : label}</a>`}
+    </div>
+  </article>`).join("");
+
+/* ---------- Checkout: dirección → fecha → horario → total y pago ---------- */
+// Punto de salida de los despachos (lat, lng). PROVISORIO: reemplazar por el real.
+const ORIGEN = [-33.4489, -70.6693];
+// Fórmula de despacho estilo Uber: base + valor por km en ruta. PROVISORIO: calibrar con envíos reales.
+const DESPACHO = { base: 2500, porKm: 600, factorRuta: 1.3, redondeo: 100 };
+const CONSULTAR = ["Pudahuel","San Bernardo","Puente Alto","Lo Barnechea"];
+const COMUNAS = {"Cerrillos":[-33.495,-70.716],"Cerro Navia":[-33.425,-70.744],"Conchalí":[-33.383,-70.675],"El Bosque":[-33.562,-70.676],"Estación Central":[-33.458,-70.699],"Huechuraba":[-33.366,-70.638],"Independencia":[-33.417,-70.665],"La Cisterna":[-33.529,-70.664],"La Florida":[-33.522,-70.598],"La Granja":[-33.536,-70.625],"La Pintana":[-33.583,-70.634],"La Reina":[-33.446,-70.540],"Las Condes":[-33.408,-70.567],"Lo Barnechea":[-33.350,-70.518],"Lo Espejo":[-33.520,-70.689],"Lo Prado":[-33.444,-70.725],"Macul":[-33.487,-70.599],"Maipú":[-33.510,-70.757],"Ñuñoa":[-33.457,-70.597],"Pedro Aguirre Cerda":[-33.493,-70.678],"Peñalolén":[-33.486,-70.544],"Providencia":[-33.431,-70.609],"Pudahuel":[-33.440,-70.760],"Puente Alto":[-33.611,-70.575],"Quilicura":[-33.360,-70.730],"Quinta Normal":[-33.428,-70.697],"Recoleta":[-33.406,-70.638],"Renca":[-33.405,-70.728],"San Bernardo":[-33.592,-70.699],"San Joaquín":[-33.496,-70.628],"San Miguel":[-33.497,-70.651],"San Ramón":[-33.536,-70.644],"Santiago":[-33.449,-70.669],"Vitacura":[-33.390,-70.572]};
+const HORARIOS = [["10:00 a 12:00","Mañana"],["14:00 a 18:00","Tarde"]];
+const DIAS_MIN = 1, DIAS_MAX = 60;
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DSEM = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const $ = id => document.getElementById(id);
+const num = s => Number(String(s).replace(/\D/g,"")) || 0;
+const clp = n => "$" + Math.round(n).toLocaleString("es-CL");
+const km = (a,b) => { const R=6371, r=x=>x*Math.PI/180, dLa=r(b[0]-a[0]), dLo=r(b[1]-a[1]); const h=Math.sin(dLa/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const costo = c => { const p = COMUNAS[c]; if (!p) return null; const d = km(ORIGEN,p)*DESPACHO.factorRuta; return Math.ceil((DESPACHO.base + d*DESPACHO.porKm)/DESPACHO.redondeo)*DESPACHO.redondeo; };
+
+$("f-comuna").innerHTML = `<option value="">Elige tu comuna</option>` + Object.keys(COMUNAS).sort((a,b)=>a.localeCompare(b,"es")).map(c => `<option>${c}</option>`).join("") + `<option value="otra">Otra comuna</option>`;
+$("slots").innerHTML = HORARIOS.map(([h,n],i) => `<button type="button" class="slot" data-h="${i}" aria-pressed="false"><b>${h}</b>${n}</button>`).join("");
+
+const co = $("co");
+let P = null, step = 1, fecha = null, hora = null, mes = null;
+const today = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const addD = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const fFecha = d => `${DSEM[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`;
+const comuna = () => $("f-comuna").value;
+const tipo = () => { const c = comuna(); return !c ? "" : c === "otra" ? "otra" : CONSULTAR.includes(c) ? "consultar" : "ok"; };
+
+function est() {
+  const t = tipo(), e = $("est");
+  e.hidden = !t;
+  if (t === "ok") e.innerHTML = `Despacho estimado a ${comuna()}: <b>${clp(costo(comuna()))}</b>`;
+  else if (t === "consultar") e.innerHTML = `${comuna()} es una comuna <b>a consultar</b>. Escríbenos y te confirmamos si llegamos y el valor del despacho.`;
+  else if (t === "otra") e.innerHTML = `Para otras comunas, <b>escríbenos</b> y te confirmamos si llegamos y el valor del despacho.`;
+}
+function cal() {
+  const t = today(), min = addD(t,DIAS_MIN), max = addD(t,DIAS_MAX);
+  $("cal-t").textContent = MESES[mes.getMonth()] + " " + mes.getFullYear();
+  const first = new Date(mes.getFullYear(), mes.getMonth(), 1), off = (first.getDay()+6)%7, n = new Date(mes.getFullYear(), mes.getMonth()+1, 0).getDate();
+  let h = ["Lu","Ma","Mi","Ju","Vi","Sá","Do"].map(d => `<span>${d}</span>`).join("") + "<i></i>".repeat(off);
+  for (let i=1;i<=n;i++) { const d = new Date(mes.getFullYear(), mes.getMonth(), i); const ok = d>=min && d<=max; const sel = fecha && d.getTime()===fecha.getTime();
+    h += `<button type="button" data-d="${i}" ${ok?"":"disabled"} aria-pressed="${sel}" aria-label="${fFecha(d)}">${i}</button>`; }
+  $("cal").innerHTML = h;
+  $("cal-p").disabled = mes <= new Date(t.getFullYear(), t.getMonth(), 1);
+  $("cal-n").disabled = new Date(mes.getFullYear(), mes.getMonth()+1, 1) > max;
+}
+function resumen() {
+  const c = comuna(), t = tipo(), dir = [$("f-calle").value.trim(), $("f-depto").value.trim()].filter(Boolean).join(", ");
+  const desp = t === "ok" ? costo(c) : null, prod = num(P.price), total = prod + (desp || 0);
+  const rows = [["Producto", P.name + " · " + P.price], ["Entrega", `${dir}, ${t==="otra"?"otra comuna":c}`], ["Recibe", `${$("f-recibe").value.trim()} · ${$("f-tel").value.trim()}`], ["Fecha", fFecha(fecha)], ["Horario", HORARIOS[hora][0]]];
+  if ($("f-ref").value.trim()) rows.splice(2,0,["Referencia", $("f-ref").value.trim()]);
+  if ($("f-msg").value.trim()) rows.push(["Tarjeta", $("f-msg").value.trim()]);
+  rows.push(["Despacho", desp ? clp(desp) : "A confirmar"]);
+  $("sum").innerHTML = ""; for (const [k,v] of rows) { const li = document.createElement("li"); const a = document.createElement("span"), b = document.createElement("span"); a.textContent = k; b.textContent = v; li.append(a,b); $("sum").appendChild(li); }
+  $("tot").textContent = desp ? clp(total) : clp(prod) + " + despacho";
+  const msg = `Hola Yecafruit, quiero hacer este pedido:\n` + rows.map(([k,v]) => `• ${k}: ${v}`).join("\n") + `\n• Total: ${desp ? clp(total) : clp(prod) + " + despacho a confirmar"}` + (desp ? `\nAdjunto el comprobante de pago.` : `\n¿Me confirman el despacho para pagar?`);
+  const wa = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+  const pay = MP;
+  $("paybox").innerHTML = desp
+    ? `<a class="btn" href="${pay}">1 · Pagar ${clp(total)} en Mercado Pago</a><small class="note">En Mercado Pago ingresa ${clp(total)}.</small><a class="btn ghost" href="${wa}">2 · Enviar pedido y comprobante por WhatsApp</a>`
+    : `<a class="btn" href="${wa}">Confirmar despacho por WhatsApp</a><small class="note">Te respondemos con el valor del despacho y el link de pago.</small>`;
+}
+function show(n) {
+  step = n;
+  for (let i=1;i<=4;i++) $("st"+i).hidden = i !== n;
+  [...$("co-bar").children].forEach((li,i) => li.classList.toggle("on", i < n));
+  $("co-back").textContent = n === 1 ? "Cancelar" : "Atrás";
+  $("co-next").hidden = n === 4;
+  $("co-err").textContent = "";
+  if (n === 2) cal();
+  if (n === 4) resumen();
+  co.querySelector(".cb").scrollTop = 0;
+}
+function valid() {
+  if (step === 1) {
+    if (!comuna()) return "Elige tu comuna.";
+    if (!$("f-calle").value.trim()) return "Escribe la calle y el número.";
+    if (!$("f-recibe").value.trim()) return "Escribe el nombre de quien recibe.";
+    if ($("f-tel").value.replace(/\D/g,"").length < 8) return "Escribe un teléfono de contacto válido.";
+  }
+  if (step === 2 && !fecha) return "Elige el día de entrega.";
+  if (step === 3 && hora === null) return "Elige un horario de entrega.";
+  return "";
+}
+function openPay(p) {
+  P = p; fecha = null; hora = null; const t = today(); mes = new Date(t.getFullYear(), t.getMonth(), 1);
+  $("co-img").src = `img/${p.imgs[0]}.jpg`; $("co-name").textContent = p.name; $("co-price").textContent = p.price;
+  for (const b of $("slots").children) b.setAttribute("aria-pressed","false");
+  est(); show(1); co.showModal();
+}
+$("co-next").addEventListener("click", () => { const e = valid(); if (e) { $("co-err").textContent = e; return; } show(step+1); });
+$("co-back").addEventListener("click", () => step === 1 ? co.close() : show(step-1));
+$("co-x").addEventListener("click", () => co.close());
+$("f-comuna").addEventListener("change", est);
+$("map-t").addEventListener("click", () => { const m = $("mini-map"); m.hidden = !m.hidden; $("map-t").setAttribute("aria-expanded", !m.hidden); $("map-t").textContent = m.hidden ? "Ver mapa de cobertura" : "Ocultar mapa"; });
+$("cal").addEventListener("click", e => { const b = e.target.closest("button[data-d]"); if (!b || b.disabled) return; fecha = new Date(mes.getFullYear(), mes.getMonth(), Number(b.dataset.d)); cal(); $("co-err").textContent = ""; });
+$("cal-p").addEventListener("click", () => { mes = new Date(mes.getFullYear(), mes.getMonth()-1, 1); cal(); });
+$("cal-n").addEventListener("click", () => { mes = new Date(mes.getFullYear(), mes.getMonth()+1, 1); cal(); });
+$("slots").addEventListener("click", e => { const b = e.target.closest(".slot"); if (!b) return; hora = Number(b.dataset.h); for (const x of $("slots").children) x.setAttribute("aria-pressed", x === b); $("co-err").textContent = ""; });
+
+
+grid.addEventListener("click", e => {
+  const pb = e.target.closest("[data-pay]"); if (pb) return openPay(products[Number(pb.dataset.pay)]);
+  const b = e.target.closest(".nav"); if (!b) return;
+  const s = document.getElementById("s" + b.dataset.s);
+  const w = s.clientWidth, max = s.scrollWidth - w;
+  let x = s.scrollLeft + w * Number(b.dataset.d);
+  if (x > max + 2) x = 0; if (x < -2) x = max;
+  s.scrollTo({left: x, behavior: "smooth"});
+});
+
+const filters = document.getElementById("filters");
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  for (const x of filters.children) x.setAttribute("aria-pressed", x === b);
+  const f = b.dataset.f;
+  for (const c of grid.children) c.hidden = f !== "todos" && !c.dataset.cat.split(" ").includes(f);
+});
+
+/* ---------- Modo día / noche ---------- */
+const SOL = "M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z";
+const LUNA = "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z";
+function pintarTema() {
+  const dia = document.documentElement.dataset.tema === "dia";
+  document.getElementById("tema-t").textContent = dia ? "Modo noche" : "Modo día";
+  document.getElementById("tema-ic").setAttribute("d", dia ? LUNA : SOL);
+  document.getElementById("tema").setAttribute("aria-label", dia ? "Cambiar a modo noche" : "Cambiar a modo día");
+}
+document.getElementById("tema").addEventListener("click", () => {
+  const nuevo = document.documentElement.dataset.tema === "dia" ? "noche" : "dia";
+  document.documentElement.dataset.tema = nuevo;
+  try { localStorage.setItem("yeca-tema", nuevo); } catch (e) {}
+  pintarTema();
+});
+pintarTema();
+}
+</script>
+</body>
+</html>
